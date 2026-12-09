@@ -180,7 +180,7 @@ Some parts carry their own terms (details in [NOTICE](NOTICE)):
 
 If you use Nandinī, please cite the paper:
 
-> Ram G Athreya. _Nandini: A Female Voice for Vagdhenu, a Vrtta (Meter) Aware Sloka-to-Chant (TTS) System for Sanskrit._ alphaXiv, 2026. <https://www.alphaxiv.org/abs/2611.nandini-sanskrit-chant-synthesis>
+> Ram G Athreya. _Nandini: A Female Voice for Vagdhenu, a Vrtta (Meter) Aware Sloka-to-Chant (TTS) System for Sanskrit._ alphaXiv, 2026. <https://doi.org/10.83249/6qxd-bx74>
 
 ```bibtex
 @misc{athreya2026nandini,
@@ -188,6 +188,7 @@ If you use Nandinī, please cite the paper:
   author    = {Ram G Athreya},
   year      = {2026},
   publisher = {alphaXiv},
+  doi       = {10.83249/6qxd-bx74},
   url       = {https://www.alphaxiv.org/abs/2611.nandini-sanskrit-chant-synthesis}
 }
 ```
