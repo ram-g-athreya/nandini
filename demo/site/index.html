@@ -20,7 +20,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;
        line-height:1.65;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:820px;margin:0 auto;padding:0 1.3rem}
+  .wrap{max-width:880px;margin:0 auto;padding:0 1.3rem}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
 
@@ -45,6 +45,11 @@
   section{padding:2.6rem 0}
   section + section{border-top:1px solid #f3e8ec}
   h2{font-size:.92rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:600;margin:0 0 .3rem}
+  .listen-top{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap}
+  .listen-top + .lead{color:var(--soft);margin:.1rem 0 1.3rem;font-style:italic}
+  .script{font-size:.88rem;color:var(--soft);display:flex;align-items:center;gap:.45rem}
+  .script select{font:inherit;color:var(--deep);background:#fff;border:1px solid #e3c4d2;border-radius:8px;padding:.22rem .5rem;cursor:pointer}
+  .script select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   h2 + .lead{color:var(--soft);margin:.1rem 0 1.3rem;font-style:italic}
   p{margin:.7rem 0}
   .note{font-size:.9rem;color:var(--muted);margin:.7rem 2px 0}
@@ -181,12 +186,27 @@
   </section>
 
   <section id="listen">
-    <h2>Listen — sample chants</h2>
+    <div class="listen-top">
+      <h2>Listen — sample chants</h2>
+      <label class="script">Script
+        <select id="script" aria-label="Script for the verses">
+          <option value="deva">Devanagari · देवनागरी</option>
+          <option value="iast">IAST · Roman</option>
+          <option value="beng">Bengali · বাংলা</option>
+          <option value="gujr">Gujarati · ગુજરાતી</option>
+          <option value="knda">Kannada · ಕನ್ನಡ</option>
+          <option value="mlym">Malayalam · മലയാളം</option>
+          <option value="orya">Odia · ଓଡ଼ିଆ</option>
+          <option value="taml">Tamil · தமிழ்</option>
+          <option value="telu">Telugu · తెలుగు</option>
+        </select>
+      </label>
+    </div>
     <p class="lead">Ten verses in seven meters. Each one in Nandinī's voice, and in Vāgdhenu's to compare.</p>
     <div class="clips">
       <figure class="clip">
         <div class="clip-head"><span class="badge">vasantatilakā</span><span class="src">Mahābhārata Tātparya Nirṇaya · 1.1</span></div>
-        <p class="verse"><span class="sy">ना</span><span class="sy">रा</span><span class="sy">य</span><span class="sy">णा</span><span class="sy">य</span> <span class="sy">प</span><span class="sy">रि</span><span class="sy">पू</span><span class="sy">र्ण</span><span class="sy">गु</span><span class="sy">णा</span><span class="sy">र्ण</span><span class="sy">वा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">श्वो</span><span class="sy">द</span><span class="sy">य</span><span class="sy">स्थि</span><span class="sy">ति</span><span class="sy">ल</span><span class="sy">यो</span><span class="sy">न्नि</span><span class="sy">य</span><span class="sy">ति</span><span class="sy">प्र</span><span class="sy">दा</span><span class="sy">य</span> ।<br><span class="sy">ज्ञा</span><span class="sy">न</span><span class="sy">प्र</span><span class="sy">दा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">बु</span><span class="sy">धा</span><span class="sy">सु</span><span class="sy">र</span><span class="sy">सौ</span><span class="sy">ख्य</span><span class="sy">दुः</span><span class="sy">ख</span><span class="sy">स</span><span class="sy">त्का</span><span class="sy">र</span><span class="sy">णा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">त</span><span class="sy">ता</span><span class="sy">य</span> <span class="sy">न</span><span class="sy">मो</span><span class="sy">न</span><span class="sy">म</span><span class="sy">स्ते</span></p>
+        <p class="verse"><span class="sy">ना</span><span class="sy">रा</span><span class="sy">य</span><span class="sy">णा</span><span class="sy">य</span> <span class="sy">प</span><span class="sy">रि</span><span class="sy">पू</span><span class="sy">र्ण</span><span class="sy">गु</span><span class="sy">णा</span><span class="sy">र्ण</span><span class="sy">वा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">श्वो</span><span class="sy">द</span><span class="sy">य</span><span class="sy">स्थि</span><span class="sy">ति</span><span class="sy">ल</span><span class="sy">यो</span><span class="sy">न्नि</span><span class="sy">य</span><span class="sy">ति</span><span class="sy">प्र</span><span class="sy">दा</span><span class="sy">य</span>&nbsp;।<br><span class="sy">ज्ञा</span><span class="sy">न</span><span class="sy">प्र</span><span class="sy">दा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">बु</span><span class="sy">धा</span><span class="sy">सु</span><span class="sy">र</span><span class="sy">सौ</span><span class="sy">ख्य</span><span class="sy">दुः</span><span class="sy">ख</span><span class="sy">स</span><span class="sy">त्का</span><span class="sy">र</span><span class="sy">णा</span><span class="sy">य</span> <span class="sy">वि</span><span class="sy">त</span><span class="sy">ता</span><span class="sy">य</span> <span class="sy">न</span><span class="sy">मो</span><span class="sy">न</span><span class="sy">म</span><span class="sy">स्ते</span></p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo1_nandini.mp3" data-t="[0.16, 0.539, 0.799, 0.919, 1.298, 1.438, 1.558, 1.757, 1.917, 2.276, 2.396, 2.596, 2.915, 3.295, 3.435, 3.554, 3.994, 4.153, 4.313, 4.593, 4.752, 4.912, 5.112, 5.431, 5.591, 5.831, 6.03, 6.49, 7.628, 8.147, 8.307, 8.546, 8.906, 9.026, 9.225, 9.425, 9.864, 10.024, 10.104, 10.383, 10.623, 10.863, 11.062, 11.222, 11.621, 11.781, 12.141, 12.26, 12.46, 12.54, 12.879, 12.979, 13.139, 13.419, 13.538, 13.858]"><b>Nandinī</b><small>female voice</small></button>
@@ -203,7 +223,7 @@
       </figure>
       <figure class="clip">
         <div class="clip-head"><span class="badge">śārdūlavikrīḍita</span><span class="src">Śrīmad Bhāgavatam · 1.1.2</span></div>
-        <p class="verse"><span class="sy">ज</span><span class="sy">न्मा</span><span class="sy">द्य</span><span class="sy">स्य</span> <span class="sy">य</span><span class="sy">तोऽ</span><span class="sy">न्व</span><span class="sy">या</span><span class="sy">दि</span><span class="sy">त</span><span class="sy">र</span><span class="sy">त</span><span class="sy">श्‍चा</span><span class="sy">र्थे</span><span class="sy">ष्व</span><span class="sy">भि</span><span class="sy">ज्ञः</span> <span class="sy">स्व</span><span class="sy">राट्</span> <span class="sy">ते</span><span class="sy">ने</span> <span class="sy">ब्र</span><span class="sy">ह्म</span> <span class="sy">हृ</span><span class="sy">दा</span> <span class="sy">य</span> <span class="sy">आ</span><span class="sy">दि</span><span class="sy">क</span><span class="sy">व</span><span class="sy">ये</span> <span class="sy">मु</span><span class="sy">ह्य</span><span class="sy">न्ति</span> <span class="sy">यं</span> <span class="sy">सू</span><span class="sy">र</span><span class="sy">यः</span>। <span class="sy">ते</span><span class="sy">जो</span><span class="sy">वा</span><span class="sy">रि</span><span class="sy">मृ</span><span class="sy">दां</span> <span class="sy">य</span><span class="sy">था</span> <span class="sy">वि</span><span class="sy">नि</span><span class="sy">म</span><span class="sy">यो</span> <span class="sy">य</span><span class="sy">त्र</span> <span class="sy">त्रि</span><span class="sy">स</span><span class="sy">र्गो</span> <span class="sy">मृ</span><span class="sy">षा</span> <span class="sy">धा</span><span class="sy">म्ना</span> <span class="sy">स्वे</span><span class="sy">न</span> <span class="sy">स</span><span class="sy">दा</span> <span class="sy">नि</span><span class="sy">र</span><span class="sy">स्त</span><span class="sy">कु</span><span class="sy">ह</span><span class="sy">कं</span> <span class="sy">स</span><span class="sy">त्यं</span> <span class="sy">प</span><span class="sy">रं</span> <span class="sy">धी</span><span class="sy">म</span><span class="sy">हि</span></p>
+        <p class="verse"><span class="sy">ज</span><span class="sy">न्मा</span><span class="sy">द्य</span><span class="sy">स्य</span> <span class="sy">य</span><span class="sy">तोऽ</span><span class="sy">न्व</span><span class="sy">या</span><span class="sy">दि</span><span class="sy">त</span><span class="sy">र</span><span class="sy">त</span><span class="sy">श्‍चा</span><span class="sy">र्थे</span><span class="sy">ष्व</span><span class="sy">भि</span><span class="sy">ज्ञः</span> <span class="sy">स्व</span><span class="sy">राट्</span> <span class="sy">ते</span><span class="sy">ने</span> <span class="sy">ब्र</span><span class="sy">ह्म</span> <span class="sy">हृ</span><span class="sy">दा</span> <span class="sy">य</span> <span class="sy">आ</span><span class="sy">दि</span><span class="sy">क</span><span class="sy">व</span><span class="sy">ये</span> <span class="sy">मु</span><span class="sy">ह्य</span><span class="sy">न्ति</span> <span class="sy">यं</span> <span class="sy">सू</span><span class="sy">र</span><span class="sy">यः</span>।<br><span class="sy">ते</span><span class="sy">जो</span><span class="sy">वा</span><span class="sy">रि</span><span class="sy">मृ</span><span class="sy">दां</span> <span class="sy">य</span><span class="sy">था</span> <span class="sy">वि</span><span class="sy">नि</span><span class="sy">म</span><span class="sy">यो</span> <span class="sy">य</span><span class="sy">त्र</span> <span class="sy">त्रि</span><span class="sy">स</span><span class="sy">र्गो</span> <span class="sy">मृ</span><span class="sy">षा</span> <span class="sy">धा</span><span class="sy">म्ना</span> <span class="sy">स्वे</span><span class="sy">न</span> <span class="sy">स</span><span class="sy">दा</span> <span class="sy">नि</span><span class="sy">र</span><span class="sy">स्त</span><span class="sy">कु</span><span class="sy">ह</span><span class="sy">कं</span> <span class="sy">स</span><span class="sy">त्यं</span> <span class="sy">प</span><span class="sy">रं</span> <span class="sy">धी</span><span class="sy">म</span><span class="sy">हि</span></p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo2_nandini.mp3" data-t="[0.12, 0.24, 0.64, 0.959, 1.239, 1.399, 1.599, 1.879, 2.179, 2.339, 2.399, 2.559, 2.799, 3.238, 3.718, 3.998, 4.318, 4.678, 4.917, 5.357, 5.657, 5.957, 6.197, 6.397, 6.596, 6.796, 7.036, 7.276, 7.556, 7.636, 7.796, 8.156, 8.356, 8.675, 8.875, 9.195, 9.435, 9.635, 10.954, 11.234, 11.554, 11.834, 11.994, 12.233, 12.993, 13.153, 13.433, 13.593, 13.753, 13.873, 14.152, 14.272, 14.552, 14.832, 14.952, 15.472, 15.712, 16.151, 16.351, 16.911, 17.331, 17.431, 17.591, 17.83, 17.99, 18.19, 18.39, 18.51, 18.71, 19.11, 19.27, 19.749, 19.889, 20.269, 20.549, 20.749]"><b>Nandinī</b><small>female voice</small></button>
@@ -220,7 +240,7 @@
       </figure>
       <figure class="clip">
         <div class="clip-head"><span class="badge">anuṣṭubh</span><span class="src">Śrīmad Bhāgavatam · 1.1.5</span></div>
-        <p class="verse"><span class="sy">नै</span><span class="sy">मि</span><span class="sy">षेऽ</span><span class="sy">नि</span><span class="sy">मि</span><span class="sy">ष</span><span class="sy">क्षे</span><span class="sy">त्रे</span> <span class="sy">ऋ</span><span class="sy">ष</span><span class="sy">यः</span> <span class="sy">शौ</span><span class="sy">न</span><span class="sy">का</span><span class="sy">द</span><span class="sy">यः</span>। <span class="sy">स</span><span class="sy">त्रं</span> <span class="sy">स्व</span><span class="sy">र्गा</span><span class="sy">य</span> <span class="sy">लो</span><span class="sy">का</span><span class="sy">य</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">स</span><span class="sy">म</span><span class="sy">मा</span><span class="sy">स</span><span class="sy">त</span></p>
+        <p class="verse"><span class="sy">नै</span><span class="sy">मि</span><span class="sy">षेऽ</span><span class="sy">नि</span><span class="sy">मि</span><span class="sy">ष</span><span class="sy">क्षे</span><span class="sy">त्रे</span> <span class="sy">ऋ</span><span class="sy">ष</span><span class="sy">यः</span> <span class="sy">शौ</span><span class="sy">न</span><span class="sy">का</span><span class="sy">द</span><span class="sy">यः</span>।<br><span class="sy">स</span><span class="sy">त्रं</span> <span class="sy">स्व</span><span class="sy">र्गा</span><span class="sy">य</span> <span class="sy">लो</span><span class="sy">का</span><span class="sy">य</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">स</span><span class="sy">म</span><span class="sy">मा</span><span class="sy">स</span><span class="sy">त</span></p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo3_nandini.mp3" data-t="[0.08, 0.359, 0.518, 0.797, 0.956, 1.116, 1.435, 1.753, 2.271, 2.391, 2.55, 2.869, 3.148, 3.347, 3.726, 3.825, 5.26, 5.459, 5.937, 6.137, 6.675, 6.814, 7.093, 7.511, 7.651, 7.81, 8.009, 8.288, 8.448, 8.647, 8.926, 9.125]"><b>Nandinī</b><small>female voice</small></button>
@@ -237,7 +257,7 @@
       </figure>
       <figure class="clip">
         <div class="clip-head"><span class="badge">vaṃśastha</span><span class="src">Śrīmad Bhāgavatam · 1.3.5</span></div>
-        <p class="verse"><span class="sy">प</span><span class="sy">श्य</span><span class="sy">न्त्य</span><span class="sy">दो</span> <span class="sy">रू</span><span class="sy">प</span><span class="sy">म</span><span class="sy">द</span><span class="sy">भ्र</span><span class="sy">च</span><span class="sy">क्षु</span><span class="sy">षः</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">पा</span><span class="sy">दो</span><span class="sy">रु</span><span class="sy">भु</span><span class="sy">जा</span><span class="sy">न</span><span class="sy">ना</span><span class="sy">द्भु</span><span class="sy">तम्</span>। <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">मू</span><span class="sy">र्ध</span><span class="sy">श्र</span><span class="sy">व</span><span class="sy">णा</span><span class="sy">क्षि</span><span class="sy">ना</span><span class="sy">सि</span><span class="sy">कं</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">मौ</span><span class="sy">ल्य</span><span class="sy">म्ब</span><span class="sy">र</span><span class="sy">कु</span><span class="sy">ण्ड</span><span class="sy">लो</span><span class="sy">ल्‍ल</span><span class="sy">सत्</span></p>
+        <p class="verse"><span class="sy">प</span><span class="sy">श्य</span><span class="sy">न्त्य</span><span class="sy">दो</span> <span class="sy">रू</span><span class="sy">प</span><span class="sy">म</span><span class="sy">द</span><span class="sy">भ्र</span><span class="sy">च</span><span class="sy">क्षु</span><span class="sy">षः</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">पा</span><span class="sy">दो</span><span class="sy">रु</span><span class="sy">भु</span><span class="sy">जा</span><span class="sy">न</span><span class="sy">ना</span><span class="sy">द्भु</span><span class="sy">तम्</span>।<br><span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">मू</span><span class="sy">र्ध</span><span class="sy">श्र</span><span class="sy">व</span><span class="sy">णा</span><span class="sy">क्षि</span><span class="sy">ना</span><span class="sy">सि</span><span class="sy">कं</span> <span class="sy">स</span><span class="sy">ह</span><span class="sy">स्र</span><span class="sy">मौ</span><span class="sy">ल्य</span><span class="sy">म्ब</span><span class="sy">र</span><span class="sy">कु</span><span class="sy">ण्ड</span><span class="sy">लो</span><span class="sy">ल्‍ल</span><span class="sy">सत्</span></p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo4_nandini.mp3" data-t="[0.12, 0.24, 0.519, 0.759, 1.038, 1.277, 1.437, 1.557, 1.717, 1.996, 2.236, 2.435, 2.715, 2.834, 3.034, 3.313, 3.673, 3.912, 4.112, 4.272, 4.611, 4.711, 4.93, 5.27, 6.587, 6.747, 6.946, 7.226, 7.425, 7.825, 8.024, 8.184, 8.463, 8.703, 8.942, 9.202, 9.741, 9.9, 10.06, 10.34, 10.579, 10.779, 11.058, 11.258, 11.378, 11.617, 11.817, 12.056]"><b>Nandinī</b><small>female voice</small></button>
@@ -254,7 +274,7 @@
       </figure>
       <figure class="clip">
         <div class="clip-head"><span class="badge">drutavilambita</span><span class="src">Śrīmad Bhāgavatam · 1.1.4</span></div>
-        <p class="verse"><span class="sy">नि</span><span class="sy">ग</span><span class="sy">म</span><span class="sy">क</span><span class="sy">ल्प</span><span class="sy">त</span><span class="sy">रो</span><span class="sy">र्ग</span><span class="sy">लि</span><span class="sy">तं</span> <span class="sy">फ</span><span class="sy">लं</span> <span class="sy">शु</span><span class="sy">क</span><span class="sy">मु</span><span class="sy">खा</span><span class="sy">द</span><span class="sy">मृ</span><span class="sy">त</span><span class="sy">द्र</span><span class="sy">व</span><span class="sy">सं</span><span class="sy">यु</span><span class="sy">तम्</span>। <span class="sy">पि</span><span class="sy">ब</span><span class="sy">त</span> <span class="sy">भा</span><span class="sy">ग</span><span class="sy">व</span><span class="sy">तं</span> <span class="sy">र</span><span class="sy">स</span><span class="sy">मा</span><span class="sy">ल</span><span class="sy">यं</span> <span class="sy">मु</span><span class="sy">हु</span><span class="sy">र</span><span class="sy">हो</span> <span class="sy">र</span><span class="sy">सि</span><span class="sy">का</span> <span class="sy">भु</span><span class="sy">वि</span> <span class="sy">भा</span><span class="sy">वु</span><span class="sy">काः</span></p>
+        <p class="verse"><span class="sy">नि</span><span class="sy">ग</span><span class="sy">म</span><span class="sy">क</span><span class="sy">ल्प</span><span class="sy">त</span><span class="sy">रो</span><span class="sy">र्ग</span><span class="sy">लि</span><span class="sy">तं</span> <span class="sy">फ</span><span class="sy">लं</span> <span class="sy">शु</span><span class="sy">क</span><span class="sy">मु</span><span class="sy">खा</span><span class="sy">द</span><span class="sy">मृ</span><span class="sy">त</span><span class="sy">द्र</span><span class="sy">व</span><span class="sy">सं</span><span class="sy">यु</span><span class="sy">तम्</span>।<br><span class="sy">पि</span><span class="sy">ब</span><span class="sy">त</span> <span class="sy">भा</span><span class="sy">ग</span><span class="sy">व</span><span class="sy">तं</span> <span class="sy">र</span><span class="sy">स</span><span class="sy">मा</span><span class="sy">ल</span><span class="sy">यं</span> <span class="sy">मु</span><span class="sy">हु</span><span class="sy">र</span><span class="sy">हो</span> <span class="sy">र</span><span class="sy">सि</span><span class="sy">का</span> <span class="sy">भु</span><span class="sy">वि</span> <span class="sy">भा</span><span class="sy">वु</span><span class="sy">काः</span></p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo5_nandini.mp3" data-t="[0.08, 0.24, 0.36, 0.56, 0.68, 1.039, 1.199, 1.479, 1.799, 2.039, 2.318, 2.518, 2.918, 3.118, 3.278, 3.478, 3.877, 3.997, 4.237, 4.437, 4.677, 4.877, 5.196, 5.396, 6.915, 7.115, 7.275, 7.475, 7.715, 7.914, 8.114, 9.154, 9.313, 9.513, 9.793, 9.993, 10.553, 10.752, 11.012, 11.112, 11.472, 11.672, 11.932, 12.271, 12.471, 12.711, 13.091, 13.271]"><b>Nandinī</b><small>female voice</small></button>
@@ -271,7 +291,7 @@
       </figure>
       <figure class="clip">
         <div class="clip-head"><span class="badge">mālinī</span><span class="src">Narasiṃha stuti · retroflex tongue-twister</span></div>
-        <p class="verse"><span class="sy">ह</span><span class="sy">ठ</span><span class="sy">लु</span><span class="sy">ठ</span> <span class="sy">द</span><span class="sy">ल</span> <span class="sy">घि</span><span class="sy">ष्टो</span><span class="sy">त्क</span><span class="sy">ण्ठ</span><span class="sy">द</span><span class="sy">ष्टो</span><span class="sy">ष्ठ</span> <span class="sy">वि</span><span class="sy">द्युत्</span> <span class="sy">स</span><span class="sy">ट</span><span class="sy">श</span><span class="sy">ठ</span> <span class="sy">क</span><span class="sy">ठि</span><span class="sy">नो</span><span class="sy">रः</span> <span class="sy">पी</span><span class="sy">ठ</span><span class="sy">भि</span><span class="sy">त्सु</span><span class="sy">ष्ठु</span><span class="sy">नि</span><span class="sy">ष्ठाम्</span> ।<br><span class="sy">प</span><span class="sy">ठ</span><span class="sy">ति</span><span class="sy">नु</span><span class="sy">त</span><span class="sy">व</span> <span class="sy">क</span><span class="sy">ण्ठा</span><span class="sy">धि</span><span class="sy">ष्ठ</span> <span class="sy">घो</span><span class="sy">रा</span><span class="sy">न्त्र</span><span class="sy">मा</span><span class="sy">ला</span> <span class="sy">द</span><span class="sy">ह</span> <span class="sy">द</span><span class="sy">ह</span> <span class="sy">न</span><span class="sy">र</span><span class="sy">सिं</span><span class="sy">हा</span><span class="sy">स</span><span class="sy">ह्य</span><span class="sy">वी</span><span class="sy">र्या</span><span class="sy">हि</span><span class="sy">तं</span> <span class="sy">मे</span> ॥</p>
+        <p class="verse"><span class="sy">ह</span><span class="sy">ठ</span><span class="sy">लु</span><span class="sy">ठ</span> <span class="sy">द</span><span class="sy">ल</span> <span class="sy">घि</span><span class="sy">ष्टो</span><span class="sy">त्क</span><span class="sy">ण्ठ</span><span class="sy">द</span><span class="sy">ष्टो</span><span class="sy">ष्ठ</span> <span class="sy">वि</span><span class="sy">द्युत्</span> <span class="sy">स</span><span class="sy">ट</span><span class="sy">श</span><span class="sy">ठ</span> <span class="sy">क</span><span class="sy">ठि</span><span class="sy">नो</span><span class="sy">रः</span> <span class="sy">पी</span><span class="sy">ठ</span><span class="sy">भि</span><span class="sy">त्सु</span><span class="sy">ष्ठु</span><span class="sy">नि</span><span class="sy">ष्ठाम्</span>&nbsp;।<br><span class="sy">प</span><span class="sy">ठ</span><span class="sy">ति</span><span class="sy">नु</span><span class="sy">त</span><span class="sy">व</span> <span class="sy">क</span><span class="sy">ण्ठा</span><span class="sy">धि</span><span class="sy">ष्ठ</span> <span class="sy">घो</span><span class="sy">रा</span><span class="sy">न्त्र</span><span class="sy">मा</span><span class="sy">ला</span> <span class="sy">द</span><span class="sy">ह</span> <span class="sy">द</span><span class="sy">ह</span> <span class="sy">न</span><span class="sy">र</span><span class="sy">सिं</span><span class="sy">हा</span><span class="sy">स</span><span class="sy">ह्य</span><span class="sy">वी</span><span class="sy">र्या</span><span class="sy">हि</span><span class="sy">तं</span> <span class="sy">मे</span>&nbsp;॥</p>
         <div class="player">
           <div class="voices" role="group" aria-label="Voice">
             <button type="button" class="on" aria-pressed="true" data-voice="n" data-src="audio/demo6_nandini.mp3" data-t="[0.04, 0.2, 0.36, 0.52, 0.68, 0.8, 1.0, 1.279, 1.599, 1.879, 2.159, 2.439, 2.799, 2.999, 3.159, 3.558, 3.678, 3.878, 3.998, 4.198, 4.358, 4.518, 4.798, 5.158, 5.397, 5.637, 5.797, 6.197, 6.397, 6.677, 8.156, 8.316, 8.476, 8.636, 8.796, 8.916, 9.116, 9.236, 9.775, 10.035, 10.275, 10.555, 10.935, 11.195, 11.435, 11.794, 11.954, 12.114, 12.234, 12.394, 12.514, 12.674, 12.954, 13.334, 13.434, 13.754, 13.953, 14.393, 14.613, 14.873]"><b>Nandinī</b><small>female voice</small></button>
@@ -488,6 +508,110 @@
     }, {rootMargin: "400px"});
     cards.forEach(function(c){ io.observe(c); });
   } else cards.forEach(prime);
+  // Script picker: the verses are stored in Devanagari, one span per akshara; another script only changes the
+  // text inside each span, so the syllable timings, highlighting and click-to-seek stay as they are. The choice is
+  // saved in this browser. Brahmic scripts share Devanagari's Unicode layout (a fixed offset); Tamil writes the
+  // missing consonants with superscript numbers (க² = kha, க³ = ga, க⁴ = gha), as Tamil Sanskrit texts do.
+  (function(){
+    var pick = document.getElementById("script");
+    if (!pick) return;
+    var BASE = {beng: 0x0980, gujr: 0x0A80, knda: 0x0C80, mlym: 0x0D00, orya: 0x0B00, telu: 0x0C00};
+    var FONT = {deva: "Noto Serif Devanagari", beng: "Noto Serif Bengali", gujr: "Noto Serif Gujarati",
+      knda: "Noto Serif Kannada", mlym: "Noto Serif Malayalam", orya: "Noto Serif Oriya", taml: "Noto Serif Tamil",
+      telu: "Noto Serif Telugu"};
+    var LANG = {deva: "sa", iast: "sa-Latn", beng: "sa-Beng", gujr: "sa-Gujr", knda: "sa-Knda", mlym: "sa-Mlym",
+      orya: "sa-Orya", taml: "sa-Taml", telu: "sa-Telu"};
+    function isC(c){ return (c >= 0x915 && c <= 0x939) || c === 0x933; }
+    function isM(c){ return c >= 0x93E && c <= 0x94C; }
+    var V = {0x905:"a",0x906:"ā",0x907:"i",0x908:"ī",0x909:"u",0x90A:"ū",0x90B:"ṛ",0x960:"ṝ",0x90C:"ḷ",0x90F:"e",
+      0x910:"ai",0x913:"o",0x914:"au"};
+    var MI = {0x93E:"ā",0x93F:"i",0x940:"ī",0x941:"u",0x942:"ū",0x943:"ṛ",0x944:"ṝ",0x962:"ḷ",0x947:"e",0x948:"ai",
+      0x94B:"o",0x94C:"au"};
+    var CI = ["k","kh","g","gh","ṅ","c","ch","j","jh","ñ","ṭ","ṭh","ḍ","ḍh","ṇ","t","th","d","dh","n","ṉ","p","ph",
+      "b","bh","m","y","r","ṟ","l","ḷ","ḻ","v","ś","ṣ","s","h"];
+    // Tamil: base letter and superscript for each consonant, ka (0x915) to ha (0x939)
+    var TC = ["க","க²","க³","க⁴","ங","ச","ச²","ஜ","ஜ²","ஞ","ட","ட²","ட³","ட⁴","ண","த","த²","த³","த⁴","ந","ன","ப",
+      "ப²","ப³","ப⁴","ம","ய","ர","ற","ல","ள","ழ","வ","ஶ","ஷ","ஸ","ஹ"];
+    var TV = {0x905:"அ",0x906:"ஆ",0x907:"இ",0x908:"ஈ",0x909:"உ",0x90A:"ஊ",0x90B:"ரு",0x90F:"ஏ",0x910:"ஐ",0x913:"ஓ",
+      0x914:"ஔ"};
+    var TM = {0x93E:"ா",0x93F:"ி",0x940:"ீ",0x941:"ு",0x942:"ூ",0x943:"்ரு",0x944:"்ரூ",0x947:"ே",0x948:"ை",0x94B:"ோ",
+      0x94C:"ௌ"};
+    function iast(s){
+      var o = "";
+      for (var i = 0; i < s.length; i++){
+        var c = s.charCodeAt(i), n = s.charCodeAt(i + 1);
+        if (isC(c)){ o += CI[c - 0x915]; if (n === 0x94D) i++; else if (!isM(n) && n !== 0x962) o += "a"; }
+        else if (MI[c]) o += MI[c];
+        else if (V[c]) o += V[c];
+        else if (c === 0x902) o += "ṃ"; else if (c === 0x903) o += "ḥ"; else if (c === 0x901) o += "m̐";
+        else if (c === 0x93D) o += "’"; else if (c === 0x964) o += "|"; else if (c === 0x965) o += "||";
+        else if (c === 0x200D || c === 0x200C) {} else o += s[i];
+      }
+      return o;
+    }
+    function tamil(s){
+      var o = "";
+      for (var i = 0; i < s.length; i++){
+        var c = s.charCodeAt(i), n = s.charCodeAt(i + 1);
+        if (isC(c)){
+          var t = TC[c - 0x915], base = t[0], sup = t.slice(1);
+          if (n === 0x94D){ o += base + "்" + sup; i++; }
+          else if (n === 0x943 || n === 0x944){ o += base + "்" + sup + TM[n].slice(1); i++; }
+          else if (TM[n]){ o += base + TM[n] + sup; i++; }
+          else o += base + sup;
+        }
+        else if (TV[c]) o += TV[c];
+        else if (c === 0x902) o += "ம்"; else if (c === 0x903) o += "ஃ"; else if (c === 0x93D) o += "’";
+        else if (c === 0x200D || c === 0x200C) {} else o += s[i];
+      }
+      return o;
+    }
+    function brahmic(s, b){
+      var o = "";
+      for (var i = 0; i < s.length; i++){
+        var c = s.charCodeAt(i);
+        if (c === 0x200D || c === 0x200C) continue;            // joiners only shape Devanagari conjuncts
+        if (c >= 0x900 && c <= 0x97F && c !== 0x964 && c !== 0x965){
+          if (b === 0x0980 && c === 0x935) c = 0x92C;           // Bengali writes va as ba
+          o += String.fromCharCode(b + c - 0x900);
+        } else o += s[i];
+      }
+      return o;
+    }
+    function conv(s, k){ return k === "deva" ? s : k === "iast" ? iast(s) : k === "taml" ? tamil(s) : brahmic(s, BASE[k]); }
+    // every text node in the verses, with its Devanagari original
+    var nodes = [];
+    document.querySelectorAll(".verse").forEach(function(v){
+      var w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) nodes.push([n, n.data]);
+    });
+    var fonts = {deva: true};
+    function apply(k){
+      if (!LANG[k]) k = "deva";
+      pick.value = k;
+      if (FONT[k] && !fonts[k]){
+        fonts[k] = true;
+        var l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=" + FONT[k].replace(/ /g, "+") + ":wght@400;500&display=swap";
+        document.head.appendChild(l);
+      }
+      nodes.forEach(function(x){ x[0].data = conv(x[1], k); });
+      document.querySelectorAll(".verse").forEach(function(v){
+        v.lang = LANG[k];
+        v.style.fontFamily = k === "iast" ? "'Spectral',Georgia,serif" : "'" + FONT[k] + "','Noto Serif Devanagari',serif";
+      });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("nandini-script"); } catch (e) {}
+    if (saved && saved !== "deva") apply(saved);
+    pick.value = LANG[saved] ? saved : "deva";
+    pick.addEventListener("change", function(){
+      apply(pick.value);
+      try { localStorage.setItem("nandini-script", pick.value); } catch (e) {}
+    });
+    window.nandiniScript = conv;  // for checking in the console
+  })();
   // custom controls: play/pause, a seek bar and the time, driving the hidden <audio>
   function fmt(x){ x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
   cards.forEach(function(c){
