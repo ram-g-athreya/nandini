@@ -60,14 +60,15 @@
   .demo .offline{display:none;padding:2.2rem 1.5rem;text-align:center;color:var(--soft)}
 
   /* sample chants */
-  .clips{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-  @media(max-width:640px){.clips{grid-template-columns:1fr}}
+  .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  @media(max-width:640px){.clips{grid-template-columns:minmax(0,1fr)}}
   .clip{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.05rem 1.15rem;
       box-shadow:0 6px 18px -16px rgba(0,0,0,.35);display:flex;flex-direction:column}
   .clip-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
   .badge{font-style:italic;font-weight:600;color:#fff;background:var(--accent);padding:.16rem .7rem;border-radius:999px;font-size:.92rem}
   .src{color:var(--muted);font-size:.9rem}
-  .verse{font-family:'Noto Serif Devanagari',serif;font-size:1.08rem;line-height:1.95;color:#332630;margin:.6rem 0 .8rem;flex:1}
+  .verse{font-family:'Noto Serif Devanagari',serif;font-size:1.08rem;line-height:1.95;color:#332630;margin:.6rem 0 .8rem;flex:1;
+      overflow-wrap:anywhere}  /* long compounds break on phones instead of widening the page */
   /* one player per verse, with a two-way voice switch; the panel takes the chosen voice's colour */
   .player{border-radius:12px;padding:.45rem;background:var(--tint);transition:background .2s ease}
   .player.v{background:var(--vtint)}
@@ -108,6 +109,7 @@
   .player.v .dl:hover{background:var(--vtint)}
   .dl:focus-visible{outline:2px solid var(--c);outline-offset:2px}
   .dl svg{width:1rem;height:1rem;fill:currentColor}
+  @media(max-width:420px){.clip{padding:.9rem .8rem}.ctl{gap:.45rem;padding-right:.45rem}.time{min-width:0}}
   audio{display:none}
   /* syllables light up as they are chanted; a click on one plays from there */
   .clip{--c:var(--accent);--ct:var(--tint)}
@@ -190,15 +192,22 @@
       <h2>Listen — sample chants</h2>
       <label class="script">Script
         <select id="script" aria-label="Script for the verses">
-          <option value="deva">Devanagari · देवनागरी</option>
-          <option value="iast">IAST · Roman</option>
-          <option value="beng">Bengali · বাংলা</option>
-          <option value="gujr">Gujarati · ગુજરાતી</option>
-          <option value="knda">Kannada · ಕನ್ನಡ</option>
-          <option value="mlym">Malayalam · മലയാളം</option>
-          <option value="orya">Odia · ଓଡ଼ିଆ</option>
-          <option value="taml">Tamil · தமிழ்</option>
-          <option value="telu">Telugu · తెలుగు</option>
+          <optgroup label="Indian scripts">
+            <option value="deva">Devanagari · देवनागरी</option>
+            <option value="beng">Bengali · বাংলা</option>
+            <option value="gujr">Gujarati · ગુજરાતી</option>
+            <option value="knda">Kannada · ಕನ್ನಡ</option>
+            <option value="mlym">Malayalam · മലയാളം</option>
+            <option value="orya">Odia · ଓଡ଼ିଆ</option>
+            <option value="taml">Tamil · தமிழ்</option>
+            <option value="telu">Telugu · తెలుగు</option>
+          </optgroup>
+          <optgroup label="Roman">
+            <option value="iast">IAST</option>
+            <option value="hk">Harvard-Kyoto</option>
+            <option value="itrans">ITRANS</option>
+            <option value="slp1">SLP1</option>
+          </optgroup>
         </select>
       </label>
     </div>
@@ -519,16 +528,25 @@
     var FONT = {deva: "Noto Serif Devanagari", beng: "Noto Serif Bengali", gujr: "Noto Serif Gujarati",
       knda: "Noto Serif Kannada", mlym: "Noto Serif Malayalam", orya: "Noto Serif Oriya", taml: "Noto Serif Tamil",
       telu: "Noto Serif Telugu"};
-    var LANG = {deva: "sa", iast: "sa-Latn", beng: "sa-Beng", gujr: "sa-Gujr", knda: "sa-Knda", mlym: "sa-Mlym",
+    var LANG = {deva: "sa", iast: "sa-Latn", hk: "sa-Latn", itrans: "sa-Latn", slp1: "sa-Latn", beng: "sa-Beng", gujr: "sa-Gujr", knda: "sa-Knda", mlym: "sa-Mlym",
       orya: "sa-Orya", taml: "sa-Taml", telu: "sa-Telu"};
     function isC(c){ return (c >= 0x915 && c <= 0x939) || c === 0x933; }
-    function isM(c){ return c >= 0x93E && c <= 0x94C; }
-    var V = {0x905:"a",0x906:"ā",0x907:"i",0x908:"ī",0x909:"u",0x90A:"ū",0x90B:"ṛ",0x960:"ṝ",0x90C:"ḷ",0x90F:"e",
-      0x910:"ai",0x913:"o",0x914:"au"};
-    var MI = {0x93E:"ā",0x93F:"i",0x940:"ī",0x941:"u",0x942:"ū",0x943:"ṛ",0x944:"ṝ",0x962:"ḷ",0x947:"e",0x948:"ai",
-      0x94B:"o",0x94C:"au"};
-    var CI = ["k","kh","g","gh","ṅ","c","ch","j","jh","ñ","ṭ","ṭh","ḍ","ḍh","ṇ","t","th","d","dh","n","ṉ","p","ph",
-      "b","bh","m","y","r","ṟ","l","ḷ","ḻ","v","ś","ṣ","s","h"];
+    // Roman schemes. C: consonants ka (0x915) to ha (0x939). V: the vowels in the order of VI (letters) and VM (signs).
+    // S: anusvara, visarga, candrabindu, avagraha, danda, double danda.
+    var VI = [0x905,0x906,0x907,0x908,0x909,0x90A,0x90B,0x960,0x90C,0x90F,0x910,0x913,0x914];
+    var VM = [0,0x93E,0x93F,0x940,0x941,0x942,0x943,0x944,0x962,0x947,0x948,0x94B,0x94C];
+    var SI = [0x902,0x903,0x901,0x93D,0x964,0x965];
+    function w(s){ return s.split(" "); }
+    var ROMAN = {
+      iast: {C: w("k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n ṉ p ph b bh m y r ṟ l ḷ ḻ v ś ṣ s h"),
+        V: w("a ā i ī u ū ṛ ṝ ḷ e ai o au"), S: w("ṃ ḥ m̐ ’ | ||")},
+      hk: {C: w("k kh g gh G c ch j jh J T Th D Dh N t th d dh n n p ph b bh m y r r l L L v z S s h"),
+        V: w("a A i I u U R RR lR e ai o au"), S: w("M H ~ ' | ||")},
+      itrans: {C: w("k kh g gh ~N ch Ch j jh ~n T Th D Dh N t th d dh n n p ph b bh m y r r l L L v sh Sh s h"),
+        V: w("a A i I u U RRi RRI LLi e ai o au"), S: w("M H .N .a | ||")},
+      slp1: {C: w("k K g G N c C j J Y w W q Q R t T d D n n p P b B m y r r l L L v S z s h"),
+        V: w("a A i I u U f F x e E o O"), S: w("M H ~ ' . ..")}
+    };
     // Tamil: base letter and superscript for each consonant, ka (0x915) to ha (0x939)
     var TC = ["க","க²","க³","க⁴","ங","ச","ச²","ஜ","ஜ²","ஞ","ட","ட²","ட³","ட⁴","ண","த","த²","த³","த⁴","ந","ன","ப",
       "ப²","ப³","ப⁴","ம","ய","ர","ற","ல","ள","ழ","வ","ஶ","ஷ","ஸ","ஹ"];
@@ -536,16 +554,14 @@
       0x914:"ஔ"};
     var TM = {0x93E:"ா",0x93F:"ி",0x940:"ீ",0x941:"ு",0x942:"ூ",0x943:"்ரு",0x944:"்ரூ",0x947:"ே",0x948:"ை",0x94B:"ோ",
       0x94C:"ௌ"};
-    function iast(s){
-      var o = "";
+    function roman(s, R){
+      var o = "", k;
       for (var i = 0; i < s.length; i++){
         var c = s.charCodeAt(i), n = s.charCodeAt(i + 1);
-        if (isC(c)){ o += CI[c - 0x915]; if (n === 0x94D) i++; else if (!isM(n) && n !== 0x962) o += "a"; }
-        else if (MI[c]) o += MI[c];
-        else if (V[c]) o += V[c];
-        else if (c === 0x902) o += "ṃ"; else if (c === 0x903) o += "ḥ"; else if (c === 0x901) o += "m̐";
-        else if (c === 0x93D) o += "’"; else if (c === 0x964) o += "|"; else if (c === 0x965) o += "||";
-        else if (c === 0x200D || c === 0x200C) {} else o += s[i];
+        if (isC(c)){ o += R.C[c - 0x915]; if (n === 0x94D) i++; else if (VM.indexOf(n) < 0) o += "a"; }
+        else if ((k = VM.indexOf(c)) > 0 || (k = VI.indexOf(c)) >= 0) o += R.V[k];
+        else if ((k = SI.indexOf(c)) >= 0) o += R.S[k];
+        else if (c !== 0x200D && c !== 0x200C) o += s[i];
       }
       return o;
     }
@@ -578,7 +594,7 @@
       }
       return o;
     }
-    function conv(s, k){ return k === "deva" ? s : k === "iast" ? iast(s) : k === "taml" ? tamil(s) : brahmic(s, BASE[k]); }
+    function conv(s, k){ return k === "deva" ? s : ROMAN[k] ? roman(s, ROMAN[k]) : k === "taml" ? tamil(s) : brahmic(s, BASE[k]); }
     // every text node in the verses, with its Devanagari original
     var nodes = [];
     document.querySelectorAll(".verse").forEach(function(v){
@@ -599,7 +615,7 @@
       nodes.forEach(function(x){ x[0].data = conv(x[1], k); });
       document.querySelectorAll(".verse").forEach(function(v){
         v.lang = LANG[k];
-        v.style.fontFamily = k === "iast" ? "'Spectral',Georgia,serif" : "'" + FONT[k] + "','Noto Serif Devanagari',serif";
+        v.style.fontFamily = ROMAN[k] ? "'Spectral',Georgia,serif" : "'" + FONT[k] + "','Noto Serif Devanagari',serif";
       });
     }
     var saved = null;
